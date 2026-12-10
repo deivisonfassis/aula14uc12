@@ -20,6 +20,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+        
+      - name: Instalar dependecias
+        uses: npm ci
 
       - name: Rodar testes automatizados
         run: node --test
