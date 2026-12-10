@@ -16,7 +16,7 @@ const server = http.createServer((req, res) => {
 
     if (req.url.startsWith('/pedidos/')) {
       const id = Number(req.url.split('/')[2]);
-      const pedido = pedidos.find(p => p.id === id);
+      const pedido = pedidos.find(p => p.donoId === id);
       if (!pedido) throw new Error('Pedido nao encontrado no DB_HOST=10.0.0.5:5432');
       // FALHA 2 (A01 Broken Access Control / IDOR): Não verifica se pedido.donoId === usuarioLogadoId!
       res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -26,7 +26,7 @@ const server = http.createServer((req, res) => {
     if (req.url.startsWith('/busca?q=')) {
       const q = decodeURIComponent(req.url.split('=')[1] || '');
       // FALHA 3 (A05 Injection simulada): Concatenação direta em query SQL
-      const sql = "SELECT * FROM produtos WHERE nome = '" + q + "'";
+      const sql = "SELECT * FROM produtos WHERE nome = ?";
       res.writeHead(200, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ sqlGerado: sql }));
     }
@@ -36,7 +36,7 @@ const server = http.createServer((req, res) => {
   } catch (err) {
     // FALHA 4 (A10 Mishandling of Exceptional Conditions): Vaza stack trace e string interna!
     res.writeHead(500, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ error: err.message, stack: err.stack }));
+    res.end(JSON.stringify({ error: err.message}));
   }
 });
 
