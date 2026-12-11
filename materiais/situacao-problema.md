@@ -17,13 +17,13 @@ Um colega sugeriu: *"É só rodar `git reset --hard HEAD~1 && git push --force`,
 Elabore um **Plano de Resposta e Correção Técnica** cobrindo os 4 pilares aprendidos hoje (e conectando com a UC12):
 
 1. **Contenção Imediata (Secrets + Deploy Seguro):**
-   - Por que a sugestão do colega (`git push --force` + apagar a chave num novo commit) é perigosa?
-   - Qual a sequência correta para **revogar/rotacionar** a chave vazada e desfazer o deploy quebrado (`git revert` vs **Feature Flag** / **Canary**)?
+   - Por que a sugestão do colega (`git push --force` + apagar a chave num novo commit) é perigosa? **a chave ja esta com invasor e apagar não surte efeitos**
+   - Qual a sequência correta para **revogar/rotacionar** a chave vazada e desfazer o deploy quebrado (`git revert` vs **Feature Flag** / **Canary**)?**revogar -> rotacionar -> verificar os logs procurando ips invalidos -> limpar historico e voltar para a verção antiga**
 2. **Correção de Segurança (OWASP Top 10:2025):**
-   - Como corrigir o **IDOR (A01)** na rota `/api/recibos/:id`?
-   - Como corrigir o vazamento de stack trace (**A10**) mantendo a observabilidade interna (logs JSON com `trace_id`)?
+   - Como corrigir o **IDOR (A01)** na rota `/api/recibos/:id`? **compara o id do dono do pedigo e não o id do pedido**
+   - Como corrigir o vazamento de stack trace (**A10**) mantendo a observabilidade interna (logs JSON com `trace_id`)?**ocultar detalhes internos e registra logs corretamente e monitorar alertas**
 3. **Prevenção Estrutural (CI/CD + Supply Chain):**
-   - Quais verificações automáticas você colocaria no **GitHub Actions** (`npm ci`, `npm test`, scanner de secrets, bloqueio de merge na `main`) para isso nunca mais acontecer?
+   - Quais verificações automáticas você colocaria no **GitHub Actions** (`npm ci`, `npm test`, scanner de secrets, bloqueio de merge na `main`) para isso nunca mais acontecer? **varreduras do secrets -> usar o npm ci -> Fixar SHA de actions de terceiros -> Restringir permição de redes**
    - Como o **Dependabot (A03)** ajuda a proteger as dependências do projeto?
 4. **Teste de Regressão (Conexão com Aula 10):**
    - Descreva 1 teste automatizado (Red → Green) que você adicionaria para garantir que o IDOR nunca mais volte em futuros deploys.
